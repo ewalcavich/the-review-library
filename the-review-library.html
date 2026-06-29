@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Review Library</title>
+
+  <style>
+    :root {
+      --background: #15484C;
+      --card: #fff4df;
+      --text: #2a2118;
+      --muted-text: #735f4d;
+
+      --bubblegum: #F66483;
+      --marigold: #C877BF;
+      --brown-sugar: #A6480A;
+      --malachite: #15484C;
+      --lagoon: #30B8B2;
+      --agent-orange: #F06936;
+      --placid-sea: #1BACB2;
+      --parakeet: #76A846;
+      --berries-cream: #F3B5CF;
+      --christmas-pink: #E44587;
+
+      --accent: #F66483;
+      --accent-dark: #E44587;
+      --accent-light: #F3B5CF;
+
+      --border: #A6480A;
+      --shadow: rgba(21, 72, 76, 0.28);
+
+      --grade-a: #76A846;
+      --grade-b: #30B8B2;
+      --grade-c: #C877BF;
+      --grade-d: #F06936;
+      --grade-f: #E44587;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      line-height: 1.5;
+      background-color: #15484C;
+      background-image:
+        radial-gradient(circle at 28px 32px, rgba(246, 100, 131, 0.46) 0 8px, transparent 9px),
+        radial-gradient(circle at 150px 80px, rgba(240, 105, 54, 0.42) 0 14px, transparent 15px),
+        radial-gradient(circle at 265px 42px, rgba(200, 119, 191, 0.42) 0 10px, transparent 11px),
+        radial-gradient(circle at 330px 190px, rgba(48, 184, 178, 0.38) 0 18px, transparent 19px),
+        radial-gradient(ellipse at 75px 230px, rgba(118, 168, 70, 0.36) 0 24px, transparent 25px),
+        radial-gradient(ellipse at 295px 270px, rgba(243, 181, 207, 0.36) 0 28px, transparent 29px),
+        repeating-linear-gradient(
+          135deg,
+          rgba(246, 100, 131, 0.08) 0px,
+          rgba(246, 100, 131, 0.08) 10px,
+          rgba(48, 184, 178, 0.09) 10px,
+          rgba(48, 184, 178, 0.09) 20px,
+          rgba(240, 105, 54, 0.08) 20px,
+          rgba(240, 105, 54, 0.08) 30px,
+          rgba(118, 168, 70, 0.08) 30px,
+          rgba(118, 168, 70, 0.08) 40px
+        );
+      background-size:
+        260px 260px,
+        360px 360px,
+        300px 300px,
+        420px 420px,
+        390px 390px,
+        460px 460px,
+        220px 220px;
+      background-attachment: fixed;
+    }
+
+    .page-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 42px 24px;
+      border: 2px solid rgba(166, 72, 10, 0.7);
+      border-radius: 24px;
+      background: rgba(255, 244, 223, 0.94);
+      box-shadow: 0 22px 46px var(--shadow);
+      backdrop-filter: blur(6px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 0%,
+          transparent 16%,
+          rgba(246, 100, 131, 0.18) 16%,
+          rgba(246, 100, 131, 0.18) 20%,
+          transparent 20%,
+          transparent 45%,
+          rgba(48, 184, 178, 0.16) 45%,
+          rgba(48, 184, 178, 0.16) 49%,
+          transparent 49%,
+          transparent 76%,
+          rgba(240, 105, 54, 0.16) 76%,
+          rgba(240, 105, 54, 0.16) 80%,
+          transparent 80%
+        );
+      pointer-events: none;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--christmas-pink);
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 6vw, 5.5rem);
+      line-height: 0.9;
+      color: var(--malachite);
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 18px auto 0;
+      color: var(--muted-text);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 1rem;
+    }
+
+    .panel,
+    .controls {
+      margin-bottom: 26px;
+      padding: 20px;
+      background: rgba(255, 244, 223, 0.94);
+      border: 2px solid rgba(166, 72, 10, 0.5);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      color: var(--malachite);
+    }
+
+    .panel-note {
+      margin: 0 0 18px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .add-form,
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .controls {
+      grid-template-columns: 1.5fr repeat(5, 1fr);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid rgba(166, 72, 10, 0.55);
+      border-radius: 14px;
+      background: #fffaf0;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--bubblegum);
+      box-shadow: 0 0 0 3px rgba(246, 100, 131, 0.18);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button,
+    .file-label {
+      border: none;
+      background: var(--bubblegum);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 7px 15px rgba(228, 69, 135, 0.25);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    button:hover,
+    .file-label:hover {
+      background: var(--christmas-pink);
+    }
+
+    .secondary-button {
+      background: var(--placid-sea);
+    }
+
+    .secondary-button:hover {
+      background: var(--malachite);
+    }
+
+    .danger-button {
+      background: var(--agent-orange);
+    }
+
+    .danger-button:hover {
+      background: var(--brown-sugar);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #importFile {
+      display: none;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 2px 20px;
+      color: #fff4df;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(21, 72, 76, 0.45);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .review-card {
+      background: rgba(255, 244, 223, 0.97);
+      border: 2px solid rgba(166, 72, 10, 0.45);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px) rotate(-0.3deg);
+      box-shadow: 0 20px 42px rgba(21, 72, 76, 0.34);
+    }
+
+    .image-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(246, 100, 131, 0.28), transparent 32%),
+        radial-gradient(circle at 70% 65%, rgba(48, 184, 178, 0.28), transparent 28%),
+        radial-gradient(circle at 45% 80%, rgba(240, 105, 54, 0.22), transparent 30%),
+        linear-gradient(135deg, rgba(243, 181, 207, 0.7), rgba(118, 168, 70, 0.24));
+      overflow: hidden;
+    }
+
+    .cover-image {
+      width: 100%;
+      height: 100%;
+      background-color: var(--berries-cream);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .no-image-text {
+      width: 100%;
+      height: 100%;
+      color: var(--christmas-pink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .grade-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      min-width: 48px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: white;
+      text-align: center;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-weight: 900;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+
+    .grade-A {
+      background: var(--parakeet);
+    }
+
+    .grade-B {
+      background: var(--lagoon);
+    }
+
+    .grade-C {
+      background: var(--marigold);
+      color: #2a2118;
+    }
+
+    .grade-D {
+      background: var(--agent-orange);
+    }
+
+    .grade-F {
+      background: var(--christmas-pink);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .type-badge {
+      display: inline-block;
+      width: fit-content;
+      margin: 0 0 8px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--malachite);
+      color: #fff4df;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .category {
+      margin: 0 0 8px;
+      color: var(--christmas-pink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .item-title {
+      margin: 0 0 5px;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--malachite);
+    }
+
+    .creator,
+    .review,
+    .date-reviewed {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .creator {
+      margin: 0 0 12px;
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .review {
+      margin: 0 0 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(48, 184, 178, 0.18);
+      color: var(--malachite);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .date-reviewed {
+      color: var(--muted-text);
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(166, 72, 10, 0.32);
+      padding-top: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .small-button {
+      box-shadow: none;
+      font-size: 0.78rem;
+      padding: 8px 11px;
+    }
+
+    .edit-button {
+      background: var(--placid-sea);
+    }
+
+    .delete-button {
+      background: var(--agent-orange);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255, 244, 223, 0.94);
+      border: 2px dashed rgba(166, 72, 10, 0.55);
+      border-radius: 22px;
+      color: var(--muted-text);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #fff4df;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(21, 72, 76, 0.45);
+    }
+
+    @media (max-width: 1000px) {
+      .review-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .controls,
+      .add-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page-wrapper {
+        padding: 20px 14px 40px;
+      }
+
+      header {
+        padding: 28px 16px;
+      }
+
+      .controls,
+      .add-form {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <header>
+      <p class="eyebrow" id="libraryEyebrow">Retro Review Rodeo</p>
+      <h1 id="libraryTitle">The Review Library</h1>
+      <p class="subtitle" id="librarySubtitle">
+        A bright little collage of ratings, reviews, favorites, dramatic opinions, and items worth revisiting.
+      </p>
+    </header>
+
+    <section class="panel">
+      <h2 id="formHeading">Add a Review</h2>
+      <p class="panel-note" id="formNote">
+        Pick what you are reviewing, then fill out the details. Your reviews save automatically in this browser.
+      </p>
+
+      <form id="reviewForm" class="add-form">
+        <div class="form-group">
+          <label for="reviewTypeInput">What are you reviewing?</label>
+          <select id="reviewTypeInput" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="titleInput" id="titleInputLabel">Title</label>
+          <input id="titleInput" type="text" required placeholder="Book title" />
+        </div>
+
+        <div class="form-group">
+          <label for="creatorInput" id="creatorInputLabel">Author</label>
+          <input id="creatorInput" type="text" required placeholder="Author name" />
+        </div>
+
+        <div class="form-group">
+          <label for="gradeInput">Grade</label>
+          <select id="gradeInput" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="categoryInput" id="categoryInputLabel">Genre</label>
+          <input id="categoryInput" type="text" required placeholder="Fiction, Mystery, Memoir..." />
+        </div>
+
+        <div class="form-group">
+          <label for="dateInput">Date Reviewed</label>
+          <input id="dateInput" type="date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="imageInput">Image URL</label>
+          <input id="imageInput" type="text" placeholder="Paste image URL or leave blank" />
+        </div>
+
+        <div class="form-group">
+          <label for="imageFileInput">Or Upload Image</label>
+          <input id="imageFileInput" type="file" accept="image/*" />
+        </div>
+
+        <div class="form-group full">
+          <label for="tagsInput">Tags</label>
+          <input id="tagsInput" type="text" placeholder="summer, dramatic, favorite, five-star-feeling" />
+        </div>
+
+        <div class="form-group full">
+          <label for="reviewInput">Review</label>
+          <textarea id="reviewInput" required placeholder="Write your review..."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <div class="button-row">
+            <button type="submit" id="submitButton">Add Review</button>
+            <button type="button" id="cancelEditButton" class="secondary-button hidden">Cancel Edit</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="button-row">
+        <button id="exportButton" type="button" class="secondary-button">Export Reviews</button>
+
+        <label for="importFile" class="file-label">Import Reviews</label>
+        <input id="importFile" type="file" accept=".json,application/json" />
+
+        <button id="clearSavedButton" type="button" class="danger-button">Clear Saved Reviews</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Review filters">
+      <div class="form-group">
+        <label for="searchInput">Search</label>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search title, creator, category, tags, or review..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="typeFilter">Type</label>
+        <select id="typeFilter">
+          <option value="">All types</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="gradeFilter">Grade</label>
+        <select id="gradeFilter">
+          <option value="">All grades</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="categoryFilter" id="categoryFilterLabel">Category</label>
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tagFilter">Tag</label>
+        <select id="tagFilter">
+          <option value="">All tags</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="title-az">Title A-Z</option>
+          <option value="grade-high">Highest grade first</option>
+          <option value="grade-low">Lowest grade first</option>
+          <option value="newest">Newest review first</option>
+          <option value="oldest">Oldest review first</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="summary-row">
+      <p id="resultCount">Showing 0 reviews</p>
+      <button type="button" id="resetButton">Reset Filters</button>
+    </div>
+
+    <main>
+      <section class="review-grid" id="reviewGrid" aria-label="Review cards"></section>
+
+      <section class="empty-state" id="emptyState">
+        <h2>No reviews found</h2>
+        <p>Try clearing your filters or searching for something else.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for personal use. Each person’s reviews save on their own browser unless exported/imported.</p>
+    </footer>
+  </div>
+
+  <script>
+    const libraryConfig = {
+      libraryTitle: "The Review Library",
+      libraryEyebrow: "Retro Review Rodeo",
+      librarySubtitle:
+        "A bright little collage of ratings, reviews, favorites, dramatic opinions, and items worth revisiting.",
+      itemLabel: "Review",
+      imageLabel: "Image",
+      reviewLabel: "Review"
+    };
+
+    const reviewTypeConfigs = {
+      "Book": {
+        titleLabel: "Book Title",
+        creatorLabel: "Author",
+        categoryLabel: "Genre",
+        titlePlaceholder: "Book title",
+        creatorPlaceholder: "Author name",
+        categoryPlaceholder: "Fiction, Mystery, Memoir..."
+      },
+      "Clothing/Fashion": {
+        titleLabel: "Item Name",
+        creatorLabel: "Brand or Designer",
+        categoryLabel: "Style or Item Type",
+        titlePlaceholder: "Dress, jacket, bag, jeans...",
+        creatorPlaceholder: "Brand or designer",
+        categoryPlaceholder: "Dress, denim, shoes, bag, workwear..."
+      },
+      "Restaurant": {
+        titleLabel: "Restaurant Name",
+        creatorLabel: "Location",
+        categoryLabel: "Cuisine",
+        titlePlaceholder: "Restaurant name",
+        creatorPlaceholder: "City or neighborhood",
+        categoryPlaceholder: "Italian, seafood, brunch, cocktails..."
+      },
+      "Movie": {
+        titleLabel: "Movie Title",
+        creatorLabel: "Director or Studio",
+        categoryLabel: "Genre",
+        titlePlaceholder: "Movie title",
+        creatorPlaceholder: "Director or studio",
+        categoryPlaceholder: "Comedy, drama, thriller..."
+      },
+      "Skincare": {
+        titleLabel: "Product Name",
+        creatorLabel: "Brand",
+        categoryLabel: "Product Type",
+        titlePlaceholder: "Serum, cleanser, moisturizer...",
+        creatorPlaceholder: "Brand name",
+        categoryPlaceholder: "Cleanser, SPF, serum, moisturizer..."
+      },
+      "Hotel": {
+        titleLabel: "Hotel Name",
+        creatorLabel: "Location",
+        categoryLabel: "Trip Type",
+        titlePlaceholder: "Hotel name",
+        creatorPlaceholder: "City or destination",
+        categoryPlaceholder: "Weekend, work trip, beach, splurge..."
+      },
+      "Other": {
+        titleLabel: "Item Title",
+        creatorLabel: "Creator, Brand, or Source",
+        categoryLabel: "Category",
+        titlePlaceholder: "Item title",
+        creatorPlaceholder: "Creator, brand, source, or location",
+        categoryPlaceholder: "Category"
+      }
+    };
+
+    const storageKey = "theReviewLibraryItems";
+
+    const gradeValues = {
+      "A+": 13,
+      "A": 12,
+      "A-": 11,
+      "B+": 10,
+      "B": 9,
+      "B-": 8,
+      "C+": 7,
+      "C": 6,
+      "C-": 5,
+      "D+": 4,
+      "D": 3,
+      "D-": 2,
+      "F": 1
+    };
+
+    const allGradeOptions = [
+      "A+",
+      "A",
+      "A-",
+      "B+",
+      "B",
+      "B-",
+      "C+",
+      "C",
+      "C-",
+      "D+",
+      "D",
+      "D-",
+      "F"
+    ];
+
+    const reviewTypeOptions = Object.keys(reviewTypeConfigs);
+
+    const sampleItems = [
+      {
+        id: createId(),
+        reviewType: "Book",
+        title: "The Unselected Journals of Emma M. Lion, Vol. 1",
+        creator: "Beth Brower",
+        image: "https://placehold.co/500x700/F3B5CF/15484C?text=Book+Cover",
+        grade: "A+",
+        category: "Fiction",
+        tags: ["epistolary", "favorite", "witty"],
+        dateReviewed: "2026-06-29",
+        review: "The beginning of the best story on the planet."
+      },
+      {
+        id: createId(),
+        reviewType: "Clothing/Fashion",
+        title: "Perfect Summer Sundress",
+        creator: "Sample Brand",
+        image: "https://placehold.co/500x700/30B8B2/fff4df?text=Fashion",
+        grade: "A-",
+        category: "Dress",
+        tags: ["summer", "comfortable", "favorite"],
+        dateReviewed: "2026-06-12",
+        review: "Cute, easy, and exactly the kind of thing that makes getting dressed effortless."
+      }
+    ];
+
+    let reviewItems = loadReviews();
+    let editingId = null;
+
+    const libraryTitle = document.getElementById("libraryTitle");
+    const libraryEyebrow = document.getElementById("libraryEyebrow");
+    const librarySubtitle = document.getElementById("librarySubtitle");
+
+    const formHeading = document.getElementById("formHeading");
+    const formNote = document.getElementById("formNote");
+    const reviewForm = document.getElementById("reviewForm");
+
+    const reviewTypeInput = document.getElementById("reviewTypeInput");
+    const titleInput = document.getElementById("titleInput");
+    const creatorInput = document.getElementById("creatorInput");
+    const gradeInput = document.getElementById("gradeInput");
+    const categoryInput = document.getElementById("categoryInput");
+    const dateInput = document.getElementById("dateInput");
+    const imageInput = document.getElementById("imageInput");
+    const imageFileInput = document.getElementById("imageFileInput");
+    const tagsInput = document.getElementById("tagsInput");
+    const reviewInput = document.getElementById("reviewInput");
+    const submitButton = document.getElementById("submitButton");
+    const cancelEditButton = document.getElementById("cancelEditButton");
+
+    const titleInputLabel = document.getElementById("titleInputLabel");
+    const creatorInputLabel = document.getElementById("creatorInputLabel");
+    const categoryInputLabel = document.getElementById("categoryInputLabel");
+
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const gradeFilter = document.getElementById("gradeFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const tagFilter = document.getElementById("tagFilter");
+    const sortSelect = document.getElementById("sortSelect");
+    const resetButton = document.getElementById("resetButton");
+
+    const exportButton = document.getElementById("exportButton");
+    const importFile = document.getElementById("importFile");
+    const clearSavedButton = document.getElementById("clearSavedButton");
+
+    const reviewGrid = document.getElementById("reviewGrid");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    function initializePage() {
+      document.title = libraryConfig.libraryTitle;
+      libraryTitle.textContent = libraryConfig.libraryTitle;
+      libraryEyebrow.textContent = libraryConfig.libraryEyebrow;
+      librarySubtitle.textContent = libraryConfig.librarySubtitle;
+
+      dateInput.value = todayString();
+
+      populateReviewTypeDropdowns();
+      populateGradeDropdowns();
+      updateReviewTypeLabels();
+      refreshDynamicFilters();
+      renderItems();
+    }
+
+    function createId() {
+      if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+
+      return "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function todayString() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function getTypeConfig(type) {
+      return reviewTypeConfigs[type] || reviewTypeConfigs["Other"];
+    }
+
+    function loadReviews() {
+      const savedReviews = localStorage.getItem(storageKey);
+
+      if (savedReviews) {
+        try {
+          const parsed = JSON.parse(savedReviews);
+          return parsed.map(item => ({
+            ...item,
+            id: item.id || createId(),
+            reviewType: item.reviewType || "Book"
+          }));
+        } catch {
+          return sampleItems;
+        }
+      }
+
+      return sampleItems;
+    }
+
+    function saveReviews() {
+      localStorage.setItem(storageKey, JSON.stringify(reviewItems));
+    }
+
+    function populateReviewTypeDropdowns() {
+      reviewTypeInput.innerHTML = "";
+      typeFilter.innerHTML = '<option value="">All types</option>';
+
+      reviewTypeOptions.forEach(type => {
+        const formOption = document.createElement("option");
+        formOption.value = type;
+        formOption.textContent = type;
+        reviewTypeInput.appendChild(formOption);
+
+        const filterOption = document.createElement("option");
+        filterOption.value = type;
+        filterOption.textContent = type;
+        typeFilter.appendChild(filterOption);
+      });
+    }
+
+    function populateGradeDropdowns() {
+      gradeInput.innerHTML = "";
+      gradeFilter.innerHTML = '<option value="">All grades</option>';
+
+      allGradeOptions.forEach(grade => {
+        const formOption = document.createElement("option");
+        formOption.value = grade;
+        formOption.textContent = grade;
+        gradeInput.appendChild(formOption);
+
+        const filterOption = document.createElement("option");
+        filterOption.value = grade;
+        filterOption.textContent = grade;
+        gradeFilter.appendChild(filterOption);
+      });
+    }
+
+    function updateReviewTypeLabels() {
+      const config = getTypeConfig(reviewTypeInput.value);
+
+      titleInputLabel.textContent = config.titleLabel;
+      creatorInputLabel.textContent = config.creatorLabel;
+      categoryInputLabel.textContent = config.categoryLabel;
+
+      titleInput.placeholder = config.titlePlaceholder;
+      creatorInput.placeholder = config.creatorPlaceholder;
+      categoryInput.placeholder = config.categoryPlaceholder;
+    }
+
+    function refreshDynamicFilters() {
+      const currentCategory = categoryFilter.value;
+      const currentTag = tagFilter.value;
+
+      categoryFilter.innerHTML = '<option value="">All categories</option>';
+      tagFilter.innerHTML = '<option value="">All tags</option>';
+
+      const categories = [...new Set(reviewItems.map(item => item.category))]
+        .filter(Boolean)
+        .sort();
+
+      const tags = [...new Set(reviewItems.flatMap(item => item.tags || []))]
+        .filter(Boolean)
+        .sort();
+
+      categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+      });
+
+      tags.forEach(tag => {
+        const option = document.createElement("option");
+        option.value = tag;
+        option.textContent = tag;
+        tagFilter.appendChild(option);
+      });
+
+      categoryFilter.value = categories.includes(currentCategory) ? currentCategory : "";
+      tagFilter.value = tags.includes(currentTag) ? currentTag : "";
+    }
+
+    async function handleAddOrUpdateReview(event) {
+      event.preventDefault();
+
+      const imageFromFile = await getImageFromFile();
+      const existingItem = editingId
+        ? reviewItems.find(item => item.id === editingId)
+        : null;
+
+      const imageValue =
+        imageFromFile ||
+        imageInput.value.trim() ||
+        existingItem?.image ||
+        "";
+
+      const itemData = {
+        id: editingId || createId(),
+        reviewType: reviewTypeInput.value,
+        title: titleInput.value.trim(),
+        creator: creatorInput.value.trim(),
+        image: imageValue,
+        grade: gradeInput.value,
+        category: categoryInput.value.trim(),
+        tags: tagsInput.value
+          .split(",")
+          .map(tag => tag.trim())
+          .filter(tag => tag !== ""),
+        dateReviewed: dateInput.value,
+        review: reviewInput.value.trim()
+      };
+
+      if (editingId) {
+        reviewItems = reviewItems.map(item =>
+          item.id === editingId ? itemData : item
+        );
+      } else {
+        reviewItems.unshift(itemData);
+      }
+
+      saveReviews();
+      resetForm();
+      refreshDynamicFilters();
+      renderItems();
+    }
+
+    function getImageFromFile() {
+      const file = imageFileInput.files[0];
+
+      if (!file) {
+        return Promise.resolve("");
+      }
+
+      return new Promise(resolve => {
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+          resolve(event.target.result);
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function startEditReview(id) {
+      const item = reviewItems.find(review => review.id === id);
+
+      if (!item) return;
+
+      editingId = id;
+
+      reviewTypeInput.value = item.reviewType || "Book";
+      updateReviewTypeLabels();
+
+      titleInput.value = item.title;
+      creatorInput.value = item.creator;
+      gradeInput.value = item.grade;
+      categoryInput.value = item.category;
+      dateInput.value = item.dateReviewed;
+      imageInput.value = item.image && !item.image.startsWith("data:image") ? item.image : "";
+      tagsInput.value = (item.tags || []).join(", ");
+      reviewInput.value = item.review;
+
+      formHeading.textContent = "Edit Review";
+      formNote.textContent = "Update the fields below, then click Update Review.";
+      submitButton.textContent = "Update Review";
+      cancelEditButton.classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function resetForm() {
+      editingId = null;
+      reviewForm.reset();
+
+      reviewTypeInput.value = "Book";
+      updateReviewTypeLabels();
+
+      dateInput.value = todayString();
+
+      formHeading.textContent = "Add a Review";
+      formNote.textContent = "Pick what you are reviewing, then fill out the details. Your reviews save automatically in this browser.";
+      submitButton.textContent = "Add Review";
+      cancelEditButton.classList.add("hidden");
+    }
+
+    function getFilteredAndSortedItems() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const selectedType = typeFilter.value;
+      const selectedGrade = gradeFilter.value;
+      const selectedCategory = categoryFilter.value;
+      const selectedTag = tagFilter.value;
+      const selectedSort = sortSelect.value;
+
+      let filteredItems = reviewItems.filter(item => {
+        const searchableText = [
+          item.reviewType,
+          item.title,
+          item.creator,
+          item.category,
+          item.review,
+          item.grade,
+          ...(item.tags || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const matchesSearch = searchableText.includes(searchTerm);
+        const matchesType = selectedType === "" || item.reviewType === selectedType;
+        const matchesGrade = selectedGrade === "" || item.grade === selectedGrade;
+        const matchesCategory = selectedCategory === "" || item.category === selectedCategory;
+        const matchesTag = selectedTag === "" || (item.tags || []).includes(selectedTag);
+
+        return matchesSearch && matchesType && matchesGrade && matchesCategory && matchesTag;
+      });
+
+      filteredItems.sort((a, b) => {
+        if (selectedSort === "title-az") {
+          return a.title.localeCompare(b.title);
+        }
+
+        if (selectedSort === "grade-high") {
+          return gradeValues[b.grade] - gradeValues[a.grade];
+        }
+
+        if (selectedSort === "grade-low") {
+          return gradeValues[a.grade] - gradeValues[b.grade];
+        }
+
+        if (selectedSort === "newest") {
+          return new Date(b.dateReviewed) - new Date(a.dateReviewed);
+        }
+
+        if (selectedSort === "oldest") {
+          return new Date(a.dateReviewed) - new Date(b.dateReviewed);
+        }
+
+        return 0;
+      });
+
+      return filteredItems;
+    }
+
+    function renderItems() {
+      const itemsToShow = getFilteredAndSortedItems();
+
+      reviewGrid.innerHTML = "";
+
+      itemsToShow.forEach(item => {
+        const typeConfig = getTypeConfig(item.reviewType);
+
+        const card = document.createElement("article");
+        card.className = "review-card";
+
+        card.innerHTML = `
+          <div class="image-wrap">
+            <span class="grade-badge ${getGradeClass(item.grade)}">${escapeHTML(item.grade)}</span>
+            ${renderImage(item)}
+          </div>
+
+          <div class="card-body">
+            <p class="type-badge">${escapeHTML(item.reviewType || "Book")}</p>
+            <p class="category">${escapeHTML(item.category)}</p>
+            <h2 class="item-title">${escapeHTML(item.title)}</h2>
+            <p class="creator"><strong>${escapeHTML(typeConfig.creatorLabel)}:</strong> ${escapeHTML(item.creator)}</p>
+            <p class="review">${escapeHTML(item.review)}</p>
+
+            <ul class="tag-list">
+              ${(item.tags || []).map(tag => `<li class="tag">${escapeHTML(tag)}</li>`).join("")}
+            </ul>
+
+            <p class="date-reviewed">
+              Reviewed on ${formatDate(item.dateReviewed)}
+            </p>
+
+            <div class="card-actions">
+              <button class="small-button edit-button" type="button" onclick="startEditReview('${escapeAttribute(item.id)}')">
+                Edit
+              </button>
+
+              <button class="small-button delete-button" type="button" onclick="deleteReview('${escapeAttribute(item.id)}')">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+
+        reviewGrid.appendChild(card);
+      });
+
+      updateResultCount(itemsToShow.length);
+      toggleEmptyState(itemsToShow.length);
+    }
+
+    function renderImage(item) {
+      if (!item.image) {
+        return `<div class="no-image-text">No image added</div>`;
+      }
+
+      return `
+        <div
+          class="cover-image"
+          style="background-image: url('${escapeCSSUrl(item.image)}');"
+          title="${escapeAttribute(libraryConfig.imageLabel + " for " + item.title)}"
+        ></div>
+      `;
+    }
+
+    function deleteReview(id) {
+      const confirmed = confirm("Delete this review?");
+
+      if (!confirmed) return;
+
+      reviewItems = reviewItems.filter(item => item.id !== id);
+      saveReviews();
+
+      if (editingId === id) {
+        resetForm();
+      }
+
+      refreshDynamicFilters();
+      renderItems();
+    }
+
+    function getGradeClass(grade) {
+      if (grade.startsWith("A")) return "grade-A";
+      if (grade.startsWith("B")) return "grade-B";
+      if (grade.startsWith("C")) return "grade-C";
+      if (grade.startsWith("D")) return "grade-D";
+      return "grade-F";
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString + "T00:00:00");
+
+      return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function updateResultCount(count) {
+      const itemWord = count === 1 ? "review" : "reviews";
+      resultCount.textContent = `Showing ${count} ${itemWord}`;
+    }
+
+    function toggleEmptyState(count) {
+      emptyState.style.display = count === 0 ? "block" : "none";
+    }
+
+    function resetFilters() {
+      searchInput.value = "";
+      typeFilter.value = "";
+      gradeFilter.value = "";
+      categoryFilter.value = "";
+      tagFilter.value = "";
+      sortSelect.value = "title-az";
+      renderItems();
+    }
+
+    function exportReviews() {
+      const data = JSON.stringify(reviewItems, null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "the-review-library-reviews.json";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function importReviews(event) {
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        try {
+          const importedItems = JSON.parse(e.target.result);
+
+          if (!Array.isArray(importedItems)) {
+            alert("This file does not look like a valid review library file.");
+            return;
+          }
+
+          const cleanedItems = importedItems.map(item => ({
+            id: item.id || createId(),
+            reviewType: reviewTypeOptions.includes(item.reviewType) ? item.reviewType : "Book",
+            title: item.title || "Untitled",
+            creator: item.creator || "",
+            image: item.image || "",
+            grade: allGradeOptions.includes(item.grade) ? item.grade : "F",
+            category: item.category || "Uncategorized",
+            tags: Array.isArray(item.tags) ? item.tags : [],
+            dateReviewed: item.dateReviewed || todayString(),
+            review: item.review || ""
+          }));
+
+          reviewItems = [...cleanedItems, ...reviewItems];
+          saveReviews();
+
+          refreshDynamicFilters();
+          renderItems();
+
+          alert("Reviews imported successfully.");
+        } catch {
+          alert("Sorry, that file could not be imported.");
+        }
+      };
+
+      reader.readAsText(file);
+      importFile.value = "";
+    }
+
+    function clearSavedReviews() {
+      const confirmed = confirm(
+        "This will clear saved reviews from this browser and restore the starter sample reviews. Continue?"
+      );
+
+      if (!confirmed) return;
+
+      localStorage.removeItem(storageKey);
+      reviewItems = sampleItems;
+      saveReviews();
+
+      resetForm();
+      resetFilters();
+      refreshDynamicFilters();
+      renderItems();
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttribute(value) {
+      return escapeHTML(value);
+    }
+
+    function escapeCSSUrl(value) {
+      return String(value)
+        .replaceAll("\\", "\\\\")
+        .replaceAll("'", "\\'")
+        .replaceAll('"', '\\"')
+        .replaceAll(")", "\\)");
+    }
+
+    reviewTypeInput.addEventListener("change", updateReviewTypeLabels);
+    reviewForm.addEventListener("submit", handleAddOrUpdateReview);
+    cancelEditButton.addEventListener("click", resetForm);
+
+    searchInput.addEventListener("input", renderItems);
+    typeFilter.addEventListener("change", renderItems);
+    gradeFilter.addEventListener("change", renderItems);
+    categoryFilter.addEventListener("change", renderItems);
+    tagFilter.addEventListener("change", renderItems);
+    sortSelect.addEventListener("change", renderItems);
+    resetButton.addEventListener("click", resetFilters);
+
+    exportButton.addEventListener("click", exportReviews);
+    importFile.addEventListener("change", importReviews);
+    clearSavedButton.addEventListener("click", clearSavedReviews);
+
+    initializePage();
+  </script>
+</body>
+</html>
